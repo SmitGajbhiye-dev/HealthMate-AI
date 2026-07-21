@@ -1,0 +1,6 @@
+{
+  "name": "HealthMate AI",
+  "description": "A multilingual AI-powered health awareness application that helps answer health questions, explain symptoms, suggest preventive care, and provide emergency guidance in English, Hindi, and Marathi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "The persistent state of a user's health profile, settings, and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique Firebase Authentication UID."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "User's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address."
+        },
+        "age": {
+          "type": "string",
+          "description": "User's age."
+        },
+        "gender": {
+          "type": "string",
+          "description": "User's gender."
+        },
+        "bloodGroup": {
+          "type": "string",
+          "description": "User's blood group."
+        },
+        "height": {
+          "type": "string",
+          "description": "User's height in cm/feet."
+        },
+        "weight": {
+          "type": "string",
+          "description": "User's weight in kg."
+        },
+        "medicalConditions": {
+          "type": "string",
+          "description": "Known chronic medical conditions."
+        },
+        "allergies": {
+          "type": "string",
+          "description": "Allergies to food, medicine, or environment."
+        },
+        "emergencyContactName": {
+          "type": "string",
+          "description": "Emergency contact contact name."
+        },
+        "emergencyContactNumber": {
+          "type": "string",
+          "description": "Emergency contact phone number."
+        },
+        "customGeminiApiKey": {
+          "type": "string",
+          "description": "Optional custom Gemini API key provided by the user."
+        },
+        "profilePicUrl": {
+          "type": "string",
+          "description": "Base64 string or preset SVG key for the user's selected profile picture."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "hi", "mr"],
+          "description": "The user's preferred app and advice language."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp representing the user creation time."
+        }
+      },
+      "required": ["uid", "fullName", "email", "preferredLanguage"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile collection, with document ID matching their Authentication UID."
+    }
+  }
+}

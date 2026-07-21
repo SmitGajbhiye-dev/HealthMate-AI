@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net (default-deny catch-all)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitive identity and format helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Comprehensive validation helper for UserProfile properties
+    function isValidUserProfile(data) {
+      return data.uid is string 
+          && data.uid == request.auth.uid
+          && data.fullName is string
+          && data.fullName.size() <= 200
+          && data.email is string
+          && data.email.size() <= 256
+          && (data.preferredLanguage == 'en' || data.preferredLanguage == 'hi' || data.preferredLanguage == 'mr')
+          && (!('age' in data) || data.age is string)
+          && (!('gender' in data) || data.gender is string)
+          && (!('bloodGroup' in data) || data.bloodGroup is string)
+          && (!('height' in data) || data.height is string)
+          && (!('weight' in data) || data.weight is string)
+          && (!('medicalConditions' in data) || data.medicalConditions is string)
+          && (!('allergies' in data) || data.allergies is string)
+          && (!('emergencyContactName' in data) || data.emergencyContactName is string)
+          && (!('emergencyContactNumber' in data) || data.emergencyContactNumber is string)
+          && (!('customGeminiApiKey' in data) || data.customGeminiApiKey is string)
+          && (!('profilePicUrl' in data) || (data.profilePicUrl is string && data.profilePicUrl.size() <= 65000))
+          && (!('createdAt' in data) || data.createdAt is string);
+    }
+
+    // Profiles collection match block
+    match /profiles/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(userId) && isValidUserProfile(incoming());
+      allow update: if isOwner(userId) && isValidId(userId) && isValidUserProfile(incoming());
+      allow delete: if false;
+    }
+  }
+}
