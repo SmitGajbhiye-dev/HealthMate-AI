@@ -1,5 +1,7 @@
 # 🩺 HealthMate AI — Multilingual Health Assistant
 
+> 🌐 **Live Production Link:** [health-mate-ai-lilac.vercel.app](https://health-mate-ai-lilac.vercel.app)
+
 HealthMate AI is a highly responsive, full-stack personal healthcare assistant designed with extreme focus on accessibility, readability, and regional localization. Specially engineered for rural, elderly, and first-time smartphone users, it supports **English, हिन्दी (Hindi), and मराठी (Marathi)**.
 
 With its bold typography, hand-held micro-interactions, voice controls, and emergency alerts, HealthMate AI bridges the gap between complex medical information and localized user understanding.
